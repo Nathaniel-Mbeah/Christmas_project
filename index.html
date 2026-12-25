@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Christmas Magic</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #022D15;
+            text-align: center;
+            margin: 0;
+            padding: 20px 12px;
+            font-family: georgia;
+        }
+
+        h1 {
+            color: gold;
+            text-shadow: 0 0 15px gold;
+            font-size: 42px;
+        }
+
+        p {
+            color: white;
+            font-size: 25px;
+            line-height: 1.6;
+            font-family: "times new roman";
+        }
+
+        img {
+            display: block;
+            width: 90%;
+            max-width: 500px;
+            height: auto;
+            margin: 20px auto;
+            border-radius: 15px;
+        }
+
+        button {
+            background-color: gold;
+            color: deepgreen;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 19px;
+            cursor: pointer;
+            max-width: 100%;
+            font-family: "Segoe UI";
+        }
+
+        #surprise {
+            color: gold;
+            font-size: 24px;
+            padding: 10px;
+            font-family: "Lora", serif;
+        }
+
+        #snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        @keyframes fall {
+            from {
+                transform: translateY(-10vh);
+            }
+
+            to {
+                transform: translateY(110vh);
+            }
+        }
+
+        /* MOBILE DESIGN */
+        @media (max-width: 600px) {
+
+            body {
+                padding: 25px 12px;
+            }
+
+            h1 {
+                font-size: 32px;
+            }
+
+            p {
+                font-size: 18px;
+            }
+
+            img {
+                width: 100%;
+                max-width: 100%;
+            }
+
+            button {
+                font-size: 17px;
+                padding: 16px 20px;
+            }
+
+            #surprise {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Merry Christmas! 🎄</h1>
+
+    <p>May your Christmas be filled with joy and happiness!</p>
+
+    <img src="christmas.jpg" alt="Christmas celebration">
+
+    <button onclick="showSurprise()">
+        Tap for a message!
+    </button>
+
+    <p id="surprise"></p>
+
+    <div id="snow-container"></div>
+
+    <script>
+
+        function showSurprise() {
+            document.getElementById("surprise").innerHTML =
+                "Peace, joy, and all the best vibes to you this Christmas!";
+
+            document.getElementById("surprise").style.color = "gold";
+        }
+
+        for (let i = 0; i < 30; i++) {
+
+            let snowflake = document.createElement("div");
+
+            snowflake.innerHTML = "❄️";
+            snowflake.style.position = "absolute";
+            snowflake.style.left = Math.random() * 100 + "%";
+            snowflake.style.top = "-10%";
+
+            let duration = Math.random() * 5 + 3;
+            let delay = Math.random() * 5;
+
+            snowflake.style.animation =
+                `fall ${duration}s linear ${delay}s infinite`;
+
+            document.getElementById("snow-container")
+                .appendChild(snowflake);
+        }
+
+    </script>
+
+</body>
+</html>
